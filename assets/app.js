@@ -39,8 +39,8 @@ if(q&&page==='urunlerimiz'){var secs=$$('section[id]',document.querySelector('ma
  $$('li>button',document.querySelector('main')).forEach(function(b){b.onclick=function(){var im=$('img',b),t=$('h3',b),p=$('p',b);dlg.innerHTML='<button class="x" aria-label="Kapat">×</button>'+(im?'<img src="'+im.currentSrc+'" alt="">':'')+'<div class="sh"><h3>'+t.innerHTML+'</h3><p>'+(p?p.innerHTML:'')+'</p><a class="btn btn-primary" href="'+R+'ozel-siparis/">Pasta Siparişi</a> <a class="btn btn-ghost" style="color:inherit" href="'+R+'menu/">Menü & Fiyatlar</a></div>';$('.x',dlg).onclick=function(){dlg.close()};dlg.showModal()}});
  var tabs=$$('[data-slug]'),spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tabs.forEach(function(t){var on=t.dataset.slug===e.target.id;t.style.background=on?'var(--color-ink)':'';t.style.color=on?'var(--color-cream)':''})})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(function(s){spy.observe(s)})}
 // şube haritası
-if(page==='subelerimiz')$$('article').forEach(function(a){var b=$$('button',a).filter(function(x){return/Haritayı göster/.test(x.textContent)})[0],l=$('a[href*="maps/search"]',a);if(!b||!l)return;
- b.onclick=function(){var f=document.createElement('iframe');f.className='map-frame';f.loading='lazy';f.title='Harita';f.src='https://www.google.com/maps?q='+encodeURIComponent(decodeURIComponent(l.href.split('query=')[1]))+'&output=embed';b.replaceWith(f)}});
+if(page==='subelerimiz')$$('article').forEach(function(a){var b=$$('button',a).filter(function(x){return/Haritayı göster/.test(x.textContent)})[0],l=$('a[data-map-query]',a);if(!b||!l)return;
+ b.onclick=function(){var f=document.createElement('iframe');f.className='map-frame';f.loading='lazy';f.title='Harita';f.src='https://www.google.com/maps?q='+l.dataset.mapQuery+'&output=embed';b.replaceWith(f)}});
 // özel sipariş -> WhatsApp
 var fm=$('main form');
 if(fm&&page==='ozel-siparis'){fm.onsubmit=function(e){e.preventDefault();var d=new FormData(fm),v=function(k){return String(d.get(k)||'').trim()},sl=function(k){var el=fm.elements[k];return el&&el.tagName==='SELECT'?el.options[el.selectedIndex].text:v(k)};
