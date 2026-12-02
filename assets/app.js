@@ -21,7 +21,7 @@ if(mm&&bt){$$('.menu-item',mm).forEach(function(l,i){l.style.setProperty('--d',(
 // Mobil alt çubukta seçilen öğeyi vurgula
 var mobileDock=document.querySelector('div.fixed.inset-x-3.bottom-3'),dockBar=mobileDock&&mobileDock.firstElementChild,dockItems=dockBar?Array.from(dockBar.children):[],dockCurrent=page==='subelerimiz'?2:page==='menu'?3:-1;
 function setDockActive(index){if(!dockBar)return;dockBar.classList.add('dock-highlight-ready');dockBar.style.setProperty('--dock-active',Math.max(index,0));dockBar.classList.toggle('dock-has-active',index>=0)}
-if(dockBar&&dockItems.length===4){dockBar.classList.add('dock-highlight-ready');dockItems[3].classList.remove('bg-brand');setDockActive(dockCurrent);dockItems.forEach(function(item,i){if(i<2)return;item.addEventListener('click',function(){closeContact(false);setDockActive(i)})})}
+if(dockBar&&dockItems.length===4){dockBar.classList.add('dock-highlight-ready');dockItems[3].classList.remove('bg-brand');setDockActive(dockCurrent);dockItems[2].addEventListener('click',function(e){if(page==='subelerimiz'){e.preventDefault();closeContact(false);setDockActive(dockCurrent);window.scrollTo({top:0,behavior:'smooth'})}});window.addEventListener('pageshow',function(){closeContact(false);setDockActive(dockCurrent)})}
 // Şube iletişim seçicisi
 var contactPanel=document.createElement('div'),contactTrigger=null;
 contactPanel.className='branch-contact-panel';contactPanel.hidden=true;contactPanel.setAttribute('role','dialog');contactPanel.setAttribute('aria-labelledby','branch-contact-title');
