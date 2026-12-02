@@ -32,3 +32,10 @@ html[data-header-hidden] header{pointer-events:none}
 .branch-contact-row:hover,.branch-contact-row:focus-visible{background:#ffffff16;border-color:#d3ab64;outline:2px solid transparent}
 .branch-contact-text{display:flex;flex-direction:column;gap:.15rem;text-align:left}.branch-contact-text strong{font-size:.92rem}.branch-contact-text small{font-size:.78rem;color:#ddccba;font-variant-numeric:tabular-nums}.branch-contact-arrow{color:#ddbb79;font-size:1.15rem}
 @media(max-width:767px){.branch-contact-panel,.branch-contact-panel.is-call{top:auto;bottom:calc(5.8rem + env(safe-area-inset-bottom));right:1rem;left:1rem;width:auto;max-height:calc(100dvh - 8rem);border-radius:1.35rem}.branch-contact-head{padding-bottom:.65rem}.branch-contact-row{padding:.55rem .8rem}}
+
+/* Mobil alt menüde seçili öğenin kayan vurgusu */
+.dock-highlight-ready{position:relative;isolation:isolate}
+.dock-highlight-ready::before{content:"";position:absolute;z-index:0;top:.25rem;bottom:.25rem;left:.25rem;width:calc((100% - .5rem)/4);border-radius:.75rem;background:#a6192e;transform:translateX(calc(var(--dock-active, 0) * 100%));opacity:0;transition:transform .25s ease,opacity .18s ease;pointer-events:none}
+.dock-highlight-ready.dock-has-active::before{opacity:1}
+.dock-highlight-ready>div,.dock-highlight-ready>a{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.dock-highlight-ready::before{transition:none}}
