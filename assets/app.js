@@ -8,21 +8,27 @@ try{if(sessionStorage.getItem('ti'))root.classList.add('intro-seen');else sessio
 // reveal
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
 $$('.reveal,.reveal-mask').forEach(function(el){io?io.observe(el):el.classList.add('is-visible')});
-// header
-var hd=$('header'),last=0;function sc(){var y=window.scrollY;if(hd)hd.classList.toggle('is-scrolled',y>40);
- if(page==='urunlerimiz'){if(y>last&&y>420)root.setAttribute('data-header-hidden','');else if(y<last)root.removeAttribute('data-header-hidden')}last=y}
+// Üst çubuk: aşağı kaydırırken gizle, yukarı kaydırınca göster
+var hd=$('header'),last=Math.max(0,window.scrollY);function sc(){var y=Math.max(0,window.scrollY),menu=$('#mobile-menu');if(hd)hd.classList.toggle('is-scrolled',y>40);if(y<80||(menu&&menu.dataset.open==='true'))root.removeAttribute('data-header-hidden');else if(y>last+3)root.setAttribute('data-header-hidden','');else if(y<last-3)root.removeAttribute('data-header-hidden');last=y}
 addEventListener('scroll',sc,{passive:true});sc();
 // mobil menü
 var mm=$('#mobile-menu'),bt=hd&&$('button[aria-controls=mobile-menu]');
 if(mm&&bt){$$('.menu-item',mm).forEach(function(l,i){l.style.setProperty('--d',(.15+i*.06)+'s')});
- var tog=function(o){mm.dataset.open=o;o?mm.removeAttribute('inert'):mm.setAttribute('inert','');bt.setAttribute('aria-expanded',o);bt.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.body.style.overflow=o?'hidden':''};
+ var tog=function(o){if(o)root.removeAttribute('data-header-hidden');mm.dataset.open=o;o?mm.removeAttribute('inert'):mm.setAttribute('inert','');bt.setAttribute('aria-expanded',o);bt.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.body.style.overflow=o?'hidden':''};
  bt.onclick=function(){tog(mm.dataset.open!=='true')};$$('a',mm).forEach(function(a){a.addEventListener('click',function(){tog(false)})});
  addEventListener('keydown',function(e){if(e.key==='Escape')tog(false)});var sp=bt.querySelectorAll('span span');
  new MutationObserver(function(){var o=mm.dataset.open==='true';if(sp.length===3){sp[0].style.transform=o?'translateY(6px) rotate(45deg)':'';sp[1].style.opacity=o?0:'';sp[2].style.transform=o?'translateY(-6px) rotate(-45deg)':''}}).observe(mm,{attributes:true})}
-// Ara (arama) menüsü
-var ab=hd&&$('button[aria-haspopup=menu]');
-if(ab){var cm=document.createElement('div');cm.className='call-menu';cm.hidden=true;cm.innerHTML=BR.map(function(b){return '<a href="tel:+9'+b[1].replace(/ /g,'')+'">'+b[0]+'<span>'+b[1]+'</span></a>'}).join('');ab.parentNode.appendChild(cm);
- ab.onclick=function(e){e.stopPropagation();cm.hidden=!cm.hidden;ab.setAttribute('aria-expanded',!cm.hidden)};document.addEventListener('click',function(){cm.hidden=true;ab.setAttribute('aria-expanded','false')})}
+// Şube iletişim seçicisi
+var contactPanel=document.createElement('div'),contactTrigger=null;
+contactPanel.className='branch-contact-panel';contactPanel.hidden=true;contactPanel.setAttribute('role','dialog');contactPanel.setAttribute('aria-labelledby','branch-contact-title');
+contactPanel.innerHTML='<div class="branch-contact-head"><div><span class="branch-contact-eyebrow">TAT DONDURMA & PASTANELERİ</span><h2 id="branch-contact-title"></h2><p>İletişime geçmek istediğiniz şubeyi seçin.</p></div><button class="branch-contact-close" type="button" aria-label="Kapat">×</button></div><div class="branch-contact-list"></div>';
+document.body.appendChild(contactPanel);
+function closeContact(restore){if(contactPanel.hidden)return;contactPanel.hidden=true;if(contactTrigger){contactTrigger.setAttribute('aria-expanded','false');if(restore)contactTrigger.focus()}contactTrigger=null}
+function openContact(button,kind){if(contactTrigger===button&&!contactPanel.hidden){closeContact(false);return}closeContact(false);contactTrigger=button;button.setAttribute('aria-expanded','true');contactPanel.classList.toggle('is-call',kind==='call');$('#branch-contact-title',contactPanel).textContent=kind==='call'?'Şubelerimizi arayın':"WhatsApp'tan ulaşın";$('.branch-contact-list',contactPanel).innerHTML=BR.map(function(b){var href=kind==='call'?'tel:+'+b[2]:'https://wa.me/'+b[2];return '<a class="branch-contact-row" href="'+href+'"'+(kind==='whatsapp'?' target="_blank" rel="noopener noreferrer"':'')+'><span class="branch-contact-text"><strong>'+b[0]+'</strong><small>'+b[1]+'</small></span><span class="branch-contact-arrow" aria-hidden="true">↗</span></a>'}).join('');contactPanel.hidden=false;$('.branch-contact-close',contactPanel).focus()}
+$$('button[aria-haspopup="menu"]').forEach(function(b){var label=(b.getAttribute('aria-label')||b.textContent).trim().toLocaleLowerCase('tr');var kind=label.indexOf('whatsapp')!==-1?'whatsapp':label==='ara'?'call':null;if(!kind)return;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.addEventListener('click',function(e){e.stopPropagation();openContact(b,kind)})});
+$('.branch-contact-close',contactPanel).addEventListener('click',function(){closeContact(true)});
+document.addEventListener('click',function(e){if(!contactPanel.hidden&&!contactPanel.contains(e.target)&&(!contactTrigger||!contactTrigger.contains(e.target)))closeContact(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeContact(true)});
 // külah oluşturucu
 var kc=$('#kulah');
 if(kc){var svg=$('svg',kc),chips=$$('button[aria-pressed]',kc),h3=$('h3',kc),sel=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'});

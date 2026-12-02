@@ -15,3 +15,20 @@ dialog.menu-sheet{padding:0;border:0;background:var(--color-cream);color:var(--c
 .hero-sanat{color:#c34b54;text-shadow:0 2px 14px rgba(28,18,14,.55)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-scroll-bg.has-video .hero-slide{display:none}
+
+/* Kaydırmada üst çubuk ve şube iletişim menüsü */
+header.is-scrolled{background:rgba(40,26,21,.72);box-shadow:0 10px 28px -22px #0009}
+html[data-header-hidden] header{pointer-events:none}
+.branch-contact-panel[hidden]{display:none}
+.branch-contact-panel{position:fixed;right:1.5rem;bottom:6.5rem;z-index:100;width:min(23rem,calc(100vw - 2rem));max-height:min(80vh,38rem);overflow:auto;padding:1.15rem;background:#241712;color:#fbf2e2;border:1px solid rgba(221,189,123,.28);border-radius:1.5rem;box-shadow:0 20px 65px rgba(0,0,0,.4);font-family:inherit}
+.branch-contact-panel.is-call{top:5.5rem;bottom:auto}
+.branch-contact-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.25rem .25rem .9rem}
+.branch-contact-eyebrow{display:block;color:#d3ab64;font-size:.6rem;font-weight:800;letter-spacing:.14em}
+.branch-contact-head h2{font-family:var(--font-display),serif;font-size:1.6rem;font-weight:600;line-height:1.2;margin:.4rem 0 .25rem}
+.branch-contact-head p{font-size:.8rem;line-height:1.4;color:#e6d8c5;margin:0}
+.branch-contact-close{flex:none;border:1px solid #ffffff35;background:#ffffff0a;color:#fff;border-radius:50%;width:2.25rem;height:2.25rem;font-size:1.5rem;line-height:1;cursor:pointer}
+.branch-contact-list{display:grid;gap:.4rem}
+.branch-contact-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border:1px solid #ffffff16;border-radius:1rem;padding:.7rem .85rem;background:#ffffff0a;color:#fbf2e2;text-decoration:none;transition:background .2s,border-color .2s}
+.branch-contact-row:hover,.branch-contact-row:focus-visible{background:#ffffff16;border-color:#d3ab64;outline:2px solid transparent}
+.branch-contact-text{display:flex;flex-direction:column;gap:.15rem;text-align:left}.branch-contact-text strong{font-size:.92rem}.branch-contact-text small{font-size:.78rem;color:#ddccba;font-variant-numeric:tabular-nums}.branch-contact-arrow{color:#ddbb79;font-size:1.15rem}
+@media(max-width:767px){.branch-contact-panel,.branch-contact-panel.is-call{top:auto;bottom:calc(5.8rem + env(safe-area-inset-bottom));right:1rem;left:1rem;width:auto;max-height:calc(100dvh - 8rem);border-radius:1.35rem}.branch-contact-head{padding-bottom:.65rem}.branch-contact-row{padding:.55rem .8rem}}
