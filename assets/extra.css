@@ -12,6 +12,6 @@ dialog.menu-sheet{padding:0;border:0;background:var(--color-cream);color:var(--c
 #menu-list .note{color:var(--color-muted);padding:1.2rem 0 3rem;font-size:.9rem}
 
 /* Logo bordosu: #7b0d0e. Koyu zeminde okunurluk için daha açık ton: #b3202e */
-.hero-sanat{color:#7b0d0e}
+.hero-sanat{color:#c34b54;text-shadow:0 2px 14px rgba(28,18,14,.55)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-scroll-bg.has-video .hero-slide{display:none}

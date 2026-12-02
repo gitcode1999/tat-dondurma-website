@@ -65,5 +65,5 @@ if(page==='menu'){var W=$('#menu-welcome'),C=$('#menu-cats'),L=$('#menu-list'),l
 // ana sayfa arka plan videosu (video/hero.mp4 varsa kullanılır, yoksa fotoğraf geçişi sürer)
 if(page==='home'){var hb=$('.hero-scroll-bg'),cn=navigator.connection||{};
  if(hb&&!cn.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var vd=document.createElement('video');vd.className='hero-video';vd.muted=true;vd.loop=true;vd.autoplay=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.preload='metadata';vd.setAttribute('aria-hidden','true');
-  vd.addEventListener('playing',function(){hb.classList.add('has-video')});vd.addEventListener('error',function(){vd.remove()});vd.src=R+'video/hero.mp4';hb.appendChild(vd);var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}}
+  vd.addEventListener('playing',function(){hb.classList.add('has-video')});vd.addEventListener('error',function(){vd.remove()});vd.src=R+'video/hero-v2.mp4';hb.appendChild(vd);var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}}
 })();
