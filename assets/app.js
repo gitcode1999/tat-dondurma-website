@@ -53,7 +53,19 @@ if(page==='subelerimiz')$$('article').forEach(function(a){var b=$$('button',a).f
  b.onclick=function(){var f=document.createElement('iframe');f.className='map-frame';f.loading='lazy';f.title='Harita';f.src='https://www.google.com/maps?q='+l.dataset.mapQuery+'&output=embed';b.replaceWith(f)}});
 // özel sipariş -> WhatsApp
 var fm=$('main form');
-if(fm&&page==='ozel-siparis'){fm.onsubmit=function(e){e.preventDefault();var d=new FormData(fm),v=function(k){return String(d.get(k)||'').trim()},sl=function(k){var el=fm.elements[k];return el&&el.tagName==='SELECT'?el.options[el.selectedIndex].text:v(k)};
+if(fm&&page==='ozel-siparis'){
+ var branchInputs=$('input[name=branch]',fm);
+ function updateBranchSelection(){
+  branchInputs.forEach(function(input){
+   var label=input.closest('label');if(!label)return;
+   ['border-brand','bg-brand','text-cream'].forEach(function(name){label.classList.toggle(name,input.checked)});
+   ['border-ink/15','bg-cream','hover:border-ink/40'].forEach(function(name){label.classList.toggle(name,!input.checked)});
+  });
+ }
+ branchInputs.forEach(function(input){input.addEventListener('change',updateBranchSelection)});
+ fm.addEventListener('reset',function(){requestAnimationFrame(updateBranchSelection)});
+ updateBranchSelection();
+ fm.onsubmit=function(e){e.preventDefault();var d=new FormData(fm),v=function(k){return String(d.get(k)||'').trim()},sl=function(k){var el=fm.elements[k];return el&&el.tagName==='SELECT'?el.options[el.selectedIndex].text:v(k)};
  var br=$('input[name=branch]:checked',fm),bn=br?br.parentNode.textContent.trim():'';
  var m='Merhaba, özel sipariş vermek istiyorum.\n\nAd Soyad: '+v('name')+'\nTelefon: '+v('phone')+'\nŞube: '+bn+'\nTeslim: '+v('date')+(v('time')?' '+v('time'):'')+'\nÜrün: '+sl('type')+'\nÖzel gün: '+sl('occasion')+'\nKişi sayısı: '+v('people')+(v('flavor')?'\nLezzet: '+v('flavor'):'')+(v('text')?'\nPasta üzerine yazı: '+v('text'):'')+(v('notes')?'\nNotlar: '+v('notes'):'');
  window.open('https://wa.me/'+WA[br&&br.value==='cakirlar'?'cakirlar':'batikent']+'?text='+encodeURIComponent(m),'_blank','noopener')}}
