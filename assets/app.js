@@ -56,7 +56,7 @@ var fm=$('main form');
 if(fm&&page==='ozel-siparis'){fm.onsubmit=function(e){e.preventDefault();var d=new FormData(fm),v=function(k){return String(d.get(k)||'').trim()},sl=function(k){var el=fm.elements[k];return el&&el.tagName==='SELECT'?el.options[el.selectedIndex].text:v(k)};
  var br=$('input[name=branch]:checked',fm),bn=br?br.parentNode.textContent.trim():'';
  var m='Merhaba, özel sipariş vermek istiyorum.\n\nAd Soyad: '+v('name')+'\nTelefon: '+v('phone')+'\nŞube: '+bn+'\nTeslim: '+v('date')+(v('time')?' '+v('time'):'')+'\nÜrün: '+sl('type')+'\nÖzel gün: '+sl('occasion')+'\nKişi sayısı: '+v('people')+(v('flavor')?'\nLezzet: '+v('flavor'):'')+(v('text')?'\nPasta üzerine yazı: '+v('text'):'')+(v('notes')?'\nNotlar: '+v('notes'):'');
- window.open('https://wa.me/'+WA[br?br.value:'batikent']+'?text='+encodeURIComponent(m),'_blank','noopener')}}
+ window.open('https://wa.me/'+WA[br&&br.value==='cakirlar'?'cakirlar':'batikent']+'?text='+encodeURIComponent(m),'_blank','noopener')}}
 // menü uygulaması
 if(page==='menu'){var W=$('#menu-welcome'),C=$('#menu-cats'),L=$('#menu-list'),lang='tr';
  var EN={'Dondurma':'Ice Cream','Yaş Pasta':'Cakes','Sütlü Tatlılar':'Milk Desserts','Kuru Pasta':'Cookies','Waffle':'Waffle','İçecekler':'Drinks','Kategoriler':'Categories','Ne yemek istersiniz?':'What would you like?','Lezzetlerimizi keşfedin':'Discover our flavours',"2001'den beri, her gün taze.":'Since 2001, fresh every day.','Menüyü Görüntüle':'View Menu'};
