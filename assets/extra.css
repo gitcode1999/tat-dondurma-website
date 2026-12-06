@@ -54,3 +54,8 @@ html[data-header-hidden] header{pointer-events:none}
 #menu-list .cake-product-grid li .menu-item-info span{display:block;margin-top:.45rem;line-height:1.4}
 #menu-list .cake-product-grid li .menu-price{align-self:flex-start;margin:.35rem 1rem 1rem;white-space:normal}
 @media(max-width:480px){#menu-list .cake-product-grid{gap:.65rem}#menu-list .cake-product-grid li .menu-item-info{padding:.75rem .75rem .4rem}#menu-list .cake-product-grid li b{font-size:1rem}#menu-list .cake-product-grid li .menu-item-info span{font-size:.8rem}#menu-list .cake-product-grid li .menu-price{margin:.25rem .75rem .75rem;font-size:.82rem}}
+
+/* Külah seçimi: seçim durumu ile düğme görünümünü eşleştir */
+#kulah button[aria-pressed="true"]{background:#fbf2e2!important;color:#1c120e!important;font-weight:600;box-shadow:none!important}
+#kulah button[aria-pressed="false"]{background:transparent!important;color:rgba(251,242,226,.85)!important;font-weight:400;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+#kulah button:focus-visible{outline:2px solid #d3ab64;outline-offset:3px}
