@@ -71,6 +71,7 @@ if(page==='menu'){var W=$('#menu-welcome'),C=$('#menu-cats'),L=$('#menu-list'),l
  L.innerHTML='<div class="bar"><div class="container-x"><button class="b" id="mb">‹ Menü</button><input id="ms" type="search" placeholder="Ürün ara…" aria-label="Ürün ara"></div></div><div class="container-x" id="ml"></div>';
  var cur=null;$('#mb',L).onclick=function(){show(C)};$('#ms',L).oninput=function(){render(cur,this.value.trim().toLocaleLowerCase('tr'))};
  $$('li>button',C).forEach(function(b,i){b.onclick=function(){cur=i;$('#ms',L).value='';render(i);show(L)}});
+ var categoryNames={'dondurma':'Dondurma','yas-pasta':'Yaş Pasta','sutlu-tatlilar':'Sütlü Tatlılar','kuru-pasta':'Kuru Pasta','waffle':'Waffle','serbetli-tatlilar':'Şerbetli Tatlılar'};var slug=decodeURIComponent(location.hash.slice(1));if(slug){var categoryIndex=MENU.findIndex(function(item){return item.name===categoryNames[slug]});if(categoryIndex>=0){cur=categoryIndex;render(cur);show(L)}else{show(C)}}
  var bk=$('button[aria-label=Menü]',C);if(bk)bk.onclick=function(){show(W)};var sb=$('button[aria-label^="Ürün ara"]',C);if(sb)sb.onclick=function(){cur=null;render(null);show(L);$('#ms',L).focus()}}
 // ana sayfa arka plan videosu (video/hero.mp4 varsa kullanılır, yoksa fotoğraf geçişi sürer)
 if(page==='home'){var hb=$('.hero-scroll-bg'),cn=navigator.connection||{};
