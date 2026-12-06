@@ -54,7 +54,7 @@ if(page==='subelerimiz')$$('article').forEach(function(a){var b=$$('button',a).f
 // özel sipariş -> WhatsApp
 var fm=$('main form');
 if(fm&&page==='ozel-siparis'){
- var branchInputs=$('input[name=branch]',fm);
+ var branchInputs=Array.from(fm.querySelectorAll('input[name=branch]'));
  function updateBranchSelection(){
   branchInputs.forEach(function(input){
    var label=input.closest('label');if(!label)return;
