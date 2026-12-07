@@ -6,11 +6,12 @@ var WA={batikent:BR[0][2],cakirlar:BR[1][2],baglica:BR[2][2],'eryaman-concept':B
 // giriş animasyonu bir kez
 try{if(sessionStorage.getItem('ti'))root.classList.add('intro-seen');else sessionStorage.setItem('ti','1')}catch(e){}
 // reveal
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+var mobileHome=page==='home'&&matchMedia('(max-width: 767px)').matches;
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},mobileHome?{threshold:0,rootMargin:'0px 0px 90px 0px'}:{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
 $$('.reveal,.reveal-mask').forEach(function(el){io?io.observe(el):el.classList.add('is-visible')});
 // Üst çubuk: aşağı kaydırırken gizle, yukarı kaydırınca göster
 var hd=$('header'),last=Math.max(0,window.scrollY);function sc(){var y=Math.max(0,window.scrollY),menu=$('#mobile-menu');if(hd)hd.classList.toggle('is-scrolled',y>40);if(y<80||(menu&&menu.dataset.open==='true'))root.removeAttribute('data-header-hidden');else if(y>last+3)root.setAttribute('data-header-hidden','');else if(y<last-3)root.removeAttribute('data-header-hidden');last=y}
-addEventListener('scroll',sc,{passive:true});sc();
+if(mobileHome){var scrollQueued=false;addEventListener('scroll',function(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(function(){scrollQueued=false;sc()})}},{passive:true})}else addEventListener('scroll',sc,{passive:true});sc();
 // mobil menü
 var mm=$('#mobile-menu'),bt=hd&&$('button[aria-controls=mobile-menu]');
 if(mm&&bt){$$('.menu-item',mm).forEach(function(l,i){l.style.setProperty('--d',(.15+i*.06)+'s')});
